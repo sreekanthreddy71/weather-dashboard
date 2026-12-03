@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a111f">
+  <meta name="description" content="Search any city for current weather, local details, and a five-day forecast.">
+  <title>Weather Dashboard</title>
+  <link rel="icon" href="assets/sun.webp">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><img src="assets/partly-cloudy.webp" alt=""></span>
+        <span>Weather Dashboard</span>
+      </div>
+
+      <div class="search-area">
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <label class="sr-only" for="city-input">Search for a city</label>
+          <button class="search-submit" type="submit" aria-label="Search"><span class="magnifier" aria-hidden="true"></span></button>
+          <input id="city-input" type="text" spellcheck="false" maxlength="100" placeholder="Search for a city" role="combobox" aria-autocomplete="list" aria-controls="city-results" aria-expanded="false" aria-describedby="search-status">
+        </form>
+        <div class="search-popover" id="search-popover" hidden>
+          <p class="search-status" id="search-status" role="status"></p>
+          <ul id="city-results" role="listbox" aria-label="Matching cities" hidden></ul>
+        </div>
+      </div>
+
+      <div class="unit-switch" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="C" aria-label="Celsius" aria-pressed="true">°C</button>
+        <button type="button" data-unit="F" aria-label="Fahrenheit" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="weather-notice" class="weather-notice" hidden>
+        <p id="notice-text" role="alert"></p>
+        <button id="retry" type="button">Try again</button>
+      </div>
+      <p id="weather-announcement" class="sr-only" role="status"></p>
+
+      <div class="weather-grid">
+        <section class="current-section" aria-labelledby="current-title">
+          <div class="section-heading">
+            <h2 id="current-title">Current weather</h2>
+            <span class="section-note" id="updated-at"></span>
+          </div>
+          <div id="current" class="current-content" aria-busy="true"></div>
+        </section>
+
+        <section class="hourly-section" aria-labelledby="hourly-title">
+          <div class="section-heading">
+            <h2 id="hourly-title">Next 24 hours</h2>
+            <span class="section-note">Local time</span>
+          </div>
+          <div id="hourly" class="hourly-list" aria-busy="true"></div>
+        </section>
+
+        <section class="cities-section" aria-labelledby="cities-title">
+          <div class="section-heading"><h2 id="cities-title">Explore cities</h2></div>
+          <div id="featured" class="city-list"></div>
+        </section>
+
+        <section class="daily-section" aria-labelledby="daily-title">
+          <div class="section-heading">
+            <h2 id="daily-title">5-day forecast</h2>
+            <span class="section-note">Low / High</span>
+          </div>
+          <div id="daily" class="daily-list" aria-busy="true"></div>
+        </section>
+
+        <section class="details-section" aria-labelledby="details-title">
+          <div class="section-heading"><h2 id="details-title">Weather details</h2></div>
+          <div id="details" class="details-list" aria-busy="true"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      <span aria-hidden="true">·</span>
+      Locations by <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+    </footer>
+  </div>
+</body>
+</html>
